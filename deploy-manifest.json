@@ -1,0 +1,47 @@
+{
+  "kind": "arcgis-nova-deployable-app",
+  "version": "0.2",
+  "tier": "ai-generated-custom-app",
+  "releasePolicy": {
+    "version": "4",
+    "data": [
+      {
+        "path": "baseMap.baseMapLayers[0]",
+        "kind": "reference",
+        "reference": "https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer",
+        "title": "World Hillshade"
+      },
+      {
+        "path": "baseMap.baseMapLayers[1]",
+        "kind": "reference",
+        "reference": "https://cdn.arcgis.com/sharing/rest/content/items/7dc6cea0b1764a1f9af2e679f642f0f5/resources/styles/root.json",
+        "title": "World Topo"
+      }
+    ],
+    "capabilityStatus": "not-isolated",
+    "summary": "Distribution policy 4: 2 service reference(s), 0 copied or unclassified source(s). \"World Hillshade\": reference; \"World Topo\": reference Custom code is not isolated: enterprise production eligibility withheld.",
+    "delivery": "production"
+  },
+  "generatedAt": "2026-12-25T04:19:24.559Z",
+  "title": "Lake District, England",
+  "authMode": "public",
+  "entry": "index.html",
+  "sourceAppPath": "outputs/apps/2026-12-25T04-19-24-e2900471-10d1-4470-b17b-097ee9f00fba/index.html",
+  "files": {
+    "app": "app.json",
+    "map": "map.json",
+    "runtime": "runtime/runtime.js",
+    "auth": "runtime/auth.js"
+  },
+  "sourceWorkspace": true,
+  "runtime": {
+    "build": "f03770d18d1473faaa109371e9b4d22007d1caf294ca71ac8ca565b23dab9b3b",
+    "sdkVersion": "5.2.4"
+  },
+  "sourceDigest": "40f8d49e5ecc161244e545863b5317c4157bf8945c09e52f894d5ede5ad481e5",
+  "baselineCheck": {
+    "version": "1",
+    "status": "passed",
+    "warningCodes": []
+  }
+}

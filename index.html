@@ -1,1 +1,24 @@
-<!doctype html><meta charset="utf-8"><title>ArcGIS Experience Builder AI</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://js.arcgis.com; worker-src 'self' blob: https://js.arcgis.com; child-src 'self' blob: https://js.arcgis.com;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: wss:; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'wasm-unsafe-eval' https://js.arcgis.com; worker-src 'self' blob: https://js.arcgis.com; frame-src 'self' blob: https://js.arcgis.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArcGIS Experience Builder AI app</title>
+    <script src="./runtime/locale.js"></script>
+    <script src="./runtime/theme.js"></script>
+    <link id="app-arcgis-theme" rel="stylesheet" />
+    <link rel="stylesheet" href="./runtime/shell.css" />
+    <style id="app-design-style"></style>
+  </head>
+  <body>
+    <main class="app-main">
+      <div id="app-view"></div>
+    </main>
+    <p id="app-error" hidden></p>
+    <script type="module" src="https://js.arcgis.com/5.2.4/"></script>
+    <script type="module" src="./runtime/auth.js"></script>
+  </body>
+</html>

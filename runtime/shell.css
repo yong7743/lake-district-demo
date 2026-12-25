@@ -1,0 +1,441 @@
+:root {
+  --app-radius: 6px;
+  --app-control-radius: 4px;
+  --app-gap: 16px;
+  --app-pad: 16px;
+  --app-block-pad: 16px;
+  --app-type-scale: 1;
+  --app-heading-size: 16px;
+  --app-rest-shadow: none;
+  --calcite-font-size--3: calc(0.6875rem * var(--app-type-scale));
+  --calcite-font-size--2: calc(0.75rem * var(--app-type-scale));
+  --calcite-font-size--1: calc(0.8125rem * var(--app-type-scale));
+  --calcite-font-size-relative-xs: calc(0.6875rem * var(--app-type-scale));
+  --calcite-font-size-relative-sm: calc(0.8125rem * var(--app-type-scale));
+  --calcite-font-size-relative-base: calc(0.8125rem * var(--app-type-scale));
+  --calcite-button-corner-radius: var(--app-control-radius);
+  --calcite-input-corner-radius: var(--app-control-radius);
+  --calcite-input-number-corner-radius: var(--app-control-radius);
+  --calcite-input-text-corner-radius: var(--app-control-radius);
+  --calcite-select-corner-radius: var(--app-control-radius);
+  --app-font: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  --app-bg: var(--calcite-color-background);
+  --app-surface: var(--calcite-color-foreground-1);
+  --app-surface-raised: var(--calcite-color-foreground-2);
+  --app-border: var(--calcite-color-border-1);
+  --app-text: var(--calcite-color-text-1);
+  --app-text-muted: var(--calcite-color-text-2);
+  --app-accent: var(--calcite-color-brand);
+  --app-accent-label: var(--calcite-color-text-inverse);
+  --app-chrome: var(--app-surface);
+  --app-chrome-text: var(--app-text);
+  --app-figure-color: var(--app-text);
+  --app-success: var(--calcite-color-status-success);
+  --app-warning: var(--calcite-color-status-warning);
+  --app-danger: var(--calcite-color-status-danger);
+  --app-info: var(--calcite-color-status-info);
+  /*
+   * Categorical series, for charts whose colours tell groups apart. Unless a design states its own, the first is the accent, so a
+   * one-series chart and the app's controls agree; the rest are mid-tone hues that hold contrast on
+   * both the light and the dark surface. "Other" is deliberately the quietest.
+   */
+  --app-series-1: var(--calcite-color-brand);
+  --app-series-2: #e8912e;
+  --app-series-3: #35ac46;
+  --app-series-4: #8f5bd6;
+  --app-series-5: #d9467a;
+  --app-series-6: #1aa39a;
+  --app-series-7: #c7a414;
+  --app-series-8: #6c86b8;
+}
+
+:root {
+  /* The side margin of a title band. */
+  --app-page-inset: clamp(8px, 2vw, 32px);
+  /* What floats over the map keeps this from the map's edge, and clears the attribution line below. */
+  --app-float-edge: 20px;
+  --app-float-bottom: calc(var(--app-float-edge) + 16px);
+}
+
+body {
+  --app-surface-hover: var(--calcite-color-foreground-3);
+  --app-border-subtle: var(--calcite-color-border-2);
+  --app-text-dim: var(--calcite-color-text-3);
+  --app-muted: var(--app-text-muted);
+  --app-scrollbar-muted-foreground: 218 11% 45%;
+  --app-scrollbar-foreground: 222 47% 11%;
+  --app-scrollbar-thumb: hsl(var(--app-scrollbar-muted-foreground) / 0.45);
+  --app-scrollbar-thumb-hover: hsl(var(--app-scrollbar-foreground) / 0.35);
+  --app-scrollbar-thumb-active: hsl(var(--app-scrollbar-foreground) / 0.45);
+  --app-series-other: var(--calcite-color-border-input);
+}
+
+body.calcite-mode-dark {
+  --app-scrollbar-muted-foreground: 218 11% 65%;
+  --app-scrollbar-foreground: 210 20% 98%;
+}
+
+/* runtime/theme.js keeps the page hidden until the App's mode and design apply. */
+html[data-booting] body {
+  visibility: hidden;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+  box-shadow: none;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: var(--app-scrollbar-thumb);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--app-scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--app-scrollbar-thumb-active);
+}
+
+/* Author styles that set a display value must not show an element with the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--app-font);
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+#app-view {
+  position: relative;
+  min-height: 0;
+  background: var(--app-surface);
+  overflow: hidden;
+}
+
+#app-error {
+  margin: var(--app-pad);
+  padding: var(--app-pad);
+  border: 1px solid var(--app-accent);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+}
+
+
+/* A design's logo. A dark-mode image replaces the light one when there is one. */
+.app-brand { flex: 0 0 auto; display: flex; align-items: center; max-width: min(22vw, 10rem); }
+.app-brand-logo { display: block; max-width: 100%; height: 2.5rem; object-fit: contain; object-position: left center; }
+.app-brand-logo-dark { display: none; }
+body.calcite-mode-dark .app-brand-logo-dark { display: block; }
+body.calcite-mode-dark .app-brand-logo-light:has(+ .app-brand-logo-dark) { display: none; }
+.app-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+#app-view {
+  width: 100%;
+  height: 100%;
+}
+.app-block-value { margin: 6px 0 0; color: var(--app-figure-color, inherit); font-size: max(1.75rem, calc(var(--app-heading-size, 0px) + 8px)); font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.app-block-unit, .app-block-target { margin-left: 6px; color: var(--app-muted); font-size: calc(0.75rem * var(--app-type-scale, 1)); }
+.app-block-unit { font-weight: 400; }
+.app-block-target { margin: 6px 0 0; }
+.app-block-value-row { display: flex; align-items: center; gap: 14px; }
+.app-block-value-text { min-width: 0; }
+.app-gauge { position: relative; flex: none; width: 64px; height: 64px; margin-top: 6px; }
+.app-gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.app-gauge circle { fill: none; stroke-width: 6; }
+.app-gauge-track { stroke: var(--app-border-subtle); }
+.app-gauge-arc { stroke: var(--app-series-1); stroke-linecap: round; transition: stroke-dashoffset 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.app-gauge[data-met="true"] .app-gauge-arc { stroke: var(--calcite-color-status-success); }
+.app-gauge-percent { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(0.75rem * var(--app-type-scale, 1)); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.app-md-table-wrap { max-width: 100%; margin-top: 10px; overflow-x: auto; }
+.app-block-table { width: 100%; border-collapse: collapse; font-size: calc(0.75rem * var(--app-type-scale, 1)); font-variant-numeric: tabular-nums; }
+.app-block-table th, .app-block-table td { max-width: 14rem; overflow: hidden; padding: 6px; border-bottom: 1px solid var(--app-border); text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.app-block-table th { color: var(--app-muted); font-weight: 600; }
+/* A table in prose is read in full: it has no record behind it to open, and no hover for its text. */
+.app-md-table th, .app-md-table td { max-width: none; overflow: visible; white-space: normal; }
+
+.app-selector-chips { display: flex; flex-wrap: wrap; gap: var(--app-space-small, 6px); }
+.app-selector-select, .app-selector-range { display: block; width: 100%; }
+.app-selector-steps { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.app-selector-steps calcite-segmented-control { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+
+.app-md { display: grid; gap: 8px; }
+.app-md-heading { margin: 4px 0 0; font-size: calc(1rem * var(--app-type-scale, 1)); font-weight: 500; }
+.app-md-h1 { font-size: calc(1.125rem * var(--app-type-scale, 1)); }
+.app-md-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 4px; }
+.app-md code { padding: 0 4px; border-radius: 3px; background: var(--app-surface-raised); font-size: 0.85em; }
+.app-md a { color: var(--app-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .app-gauge-arc {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --app-page-inset: 8px;
+    --app-float-edge: 8px;
+  }
+}
+
+/* Text a reader selects takes the design's accent, as the controls do. */
+:root[data-design] ::selection { background: color-mix(in srgb, var(--app-accent) 28%, transparent); }
+/* A Map presentation fills the window with its view. */
+body.app-map-presentation #app-view {
+  min-inline-size: 0;
+  min-block-size: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Paint behind the SDK canvas without writing a background into the Web Map. */
+body.app-map-presentation[data-nova-new-chat][data-nova-map-canvas-fallback][data-nova-ui-theme="dark"] #app-view {
+  background-color: #1e1e1e;
+}
+
+body.app-map-presentation #app-view .esri-view-root,
+body.app-map-presentation #app-view .esri-view-surface {
+  border-radius: 0;
+}
+
+body.app-map-presentation #app-view .esri-view-surface:focus,
+body.app-map-presentation #app-view .esri-view-surface:focus::after {
+  outline: none;
+}
+
+/* Map presentation follows the Figma canvas spacing for the SDK's built-in navigation controls. */
+body.app-map-presentation #app-view .esri-ui-top-left,
+body.app-map-presentation #app-view .esri-ui-top-right { inset-block-start: 24px; }
+body.app-map-presentation #app-view .esri-ui-top-left { inset-inline-start: 24px; }
+body.app-map-presentation #app-view .esri-ui-top-right { inset-inline-end: 24px; }
+body.app-map-presentation #app-view .esri-ui-bottom-left { inset-block-end: 54px; }
+body.app-map-presentation #app-view .esri-ui-bottom-right { inset-block-end: 54px; }
+body.app-map-presentation #app-view .esri-ui-bottom-left { inset-inline-start: 24px; }
+body.app-map-presentation #app-view .esri-ui-bottom-right { inset-inline-end: 24px; }
+
+body.app-map-presentation #app-view .esri-component {
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  box-shadow: var(--calcite-shadow-sm);
+}
+
+/*
+ * SDK 5.1.3 fills its older map controls and its popup from fixed colors in its theme stylesheet, not
+ * from Calcite tokens, so they keep the SDK's charcoal or white whatever the App's look. These take
+ * the App's surface instead; a popup's content and the map's symbols stay as authored. A Map
+ * presentation has its own controls and keeps the SDK's popup.
+ */
+body:not(.app-map-presentation) .esri-ui-corner .esri-widget--button,
+body:not(.app-map-presentation) .esri-ui-corner .esri-compass {
+  --calcite-color-foreground-3: var(--app-surface);
+  background-color: var(--app-surface);
+  color: var(--app-text);
+}
+/* The SDK clips the button to its box, and that takes the outer edge off the focus ring inside it. */
+body:not(.app-map-presentation) .esri-ui-corner .esri-widget--button { overflow: visible; }
+body:not(.app-map-presentation) .esri-ui-corner .esri-widget--button:is(:hover, :active) {
+  --calcite-color-foreground-3: var(--app-surface-raised);
+  background-color: var(--app-surface-raised);
+  color: var(--app-text);
+}
+/* The SDK's default SceneView widget gives only the selected mode the outline-fill appearance. */
+body:not(.app-map-presentation) .esri-navigation-toggle > calcite-button[appearance="outline-fill"] {
+  --calcite-button-shadow: inset 0 -3px var(--app-text);
+}
+@media (forced-colors: active) {
+  body:not(.app-map-presentation) .esri-navigation-toggle > calcite-button[appearance="outline-fill"] {
+    position: relative;
+  }
+  body:not(.app-map-presentation) .esri-navigation-toggle > calcite-button[appearance="outline-fill"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 5px;
+    inset-block-end: 4px;
+    border-block-end: 3px solid Highlight;
+    pointer-events: none;
+  }
+}
+body:not(.app-map-presentation) .esri-popup__main-container,
+body:not(.app-map-presentation) .esri-popup__pointer-direction,
+body:not(.app-map-presentation) .esri-basemap-gallery,
+body:not(.app-map-presentation) .esri-legend--card,
+body:not(.app-map-presentation) .esri-widget__header,
+body:not(.app-map-presentation) .esri-widget__footer {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+}
+body:not(.app-map-presentation) .esri-features,
+body:not(.app-map-presentation) .esri-feature {
+  --calcite-color-background: var(--app-surface);
+}
+body:not(.app-map-presentation) .esri-widget__table { color: var(--app-text); }
+body:not(.app-map-presentation) .esri-widget__table tr:nth-child(odd) {
+  background-color: color-mix(in srgb, var(--app-text) 8%, transparent);
+}
+body:not(.app-map-presentation) .esri-widget__table tr:nth-child(2n) { background-color: transparent; }
+
+/* What a map control opens takes the App's corner. A Map presentation keeps its own look. */
+:where(body:not(.app-map-presentation)) .esri-ui-corner arcgis-expand {
+  --calcite-popover-corner-radius: var(--app-radius);
+}
+/* Calcite draws the ring on every focus. A click needs none, and the keyboard brings it back. */
+:root[data-pointer-focus] arcgis-expand { --calcite-color-focus: transparent; }
+
+body.app-html > .app-main {
+  display: none;
+}
+:where(#app-page-root) { flex: 1; min-height: 0; overflow: auto; }
+[data-app-failure] { position: absolute; z-index: 1; inset-block-start: 1rem; inset-inline-start: 4rem; padding: .75rem; background: var(--app-surface); color: var(--app-text); }
+:where([data-app-root]) { color: var(--app-text); background: var(--app-surface); }
+:where([data-app-root] :is(button,input,select,textarea)) {
+  color: inherit; font: inherit; background: var(--app-surface);
+  padding: .4em .65em; border: 1px solid var(--app-border); border-radius: var(--app-radius);
+}
+:where([data-app-root] button:hover,[data-app-root] [aria-pressed="true"]) {
+  background: var(--calcite-color-foreground-2); border-color: var(--app-accent);
+}
+:where([data-app-root] a) { color: var(--app-accent); }
+:where([data-app-root] [role="alert"]) { color: var(--calcite-color-status-danger); }
+:where([data-app-feature-list]) { list-style: none; padding: 0; display: grid; gap: .5rem; }
+:where([data-app-feature-list] button) { width: 100%; text-align: start; font: inherit; padding: .5rem; }
+:where([data-app-card]) {
+  background: var(--app-surface);
+  border: var(--app-edge-width, 1px) solid var(--app-border);
+  border-radius: var(--app-radius);
+  padding: var(--app-block-pad);
+  box-shadow: var(--app-rest-shadow, none);
+  --calcite-font-line-height-relative-snug: 1.38;
+  line-height: var(--calcite-font-line-height-relative-snug);
+}
+:where([data-app-card] output) { display: block; font-size: 1.6em; font-variant-numeric: tabular-nums; }
+:where([data-app-display] > div) { min-height: 240px; height: 100%; }
+:where([data-app-display]:has(arcgis-chart), [data-app-display] > div:has(arcgis-chart)) { min-height: 0; height: 100%; }
+:where([data-app-ai-chat]) { height: 100%; min-width: 0; }
+/* The chat body needs the space left below the title, even inside a block layout. */
+:is(#app-page-root, body) [data-app-ai-chat] { display: flex; flex-direction: column; box-sizing: border-box; min-height: 16rem; }
+:where([data-app-ai-chat] > strong) { margin-block-end: .5rem; padding: .5rem .75rem 0; }
+:is(#app-page-root, body) [data-app-ai-chat] > div { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; }
+:where(#app-page-root :is(arcgis-map, arcgis-scene)) { display: block; inline-size: 100%; block-size: 100%; --arcgis-internal-view-outline: none; }
+:where(#app-page-root :is(app-color-mode-toggle, app-logo)) { display: inline-block; }
+app-color-mode-toggle > calcite-action {
+  color: inherit;
+  --calcite-action-text-color: currentColor;
+  --calcite-action-text-color-press: currentColor;
+  --calcite-color-focus: currentColor;
+}
+:where(#app-page-root app-logo:empty) { display: none; }
+body.app-html {
+  --app-overlay: color-mix(in srgb, var(--app-surface) calc(var(--app-overlay-opacity, 0.88) * 100%), transparent);
+  --app-overlay-border: color-mix(in srgb, var(--app-border) 70%, transparent);
+  --app-overlay-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
+}
+:where(.app-banner) {
+  padding: clamp(8px, 1.8dvh, 14px) var(--app-page-inset);
+  border-bottom: var(--app-edge-width, 1px) solid var(--app-border);
+  background: var(--app-chrome, var(--app-surface));
+  color: var(--app-text);
+  --app-text: var(--app-chrome-text, var(--calcite-color-text-1));
+  --app-text-muted: var(--app-chrome-muted, var(--calcite-color-text-2));
+  --app-muted: var(--app-text-muted);
+  --app-border: var(--app-chrome-border, var(--calcite-color-border-1));
+}
+:where(.app-banner) .app-block-value { color: var(--app-header-figure, var(--app-figure-color, inherit)); }
+:where(.app-banner a:not([class])) { color: var(--app-header-link, var(--app-accent)); }
+:where(.app-heading) { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.29; letter-spacing: -0.01em; }
+:where(.app-subheading) { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+:where(.app-card) {
+  padding: var(--app-block-pad);
+  border: var(--app-edge-width, 1px) solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  box-shadow: var(--app-rest-shadow, none);
+}
+:where(.app-panel) {
+  padding: max(4px, var(--app-pad));
+  border: 1px solid var(--app-overlay-border);
+  border-radius: var(--app-card-corner, 16px);
+  background: var(--app-overlay);
+  box-shadow: var(--app-overlay-shadow);
+  -webkit-backdrop-filter: blur(var(--app-overlay-blur, 14px)) saturate(140%);
+  backdrop-filter: blur(var(--app-overlay-blur, 14px)) saturate(140%);
+}
+:root[data-app-elevation="glass"] :where(.app-panel) { --app-muted: var(--calcite-color-text-1); --app-text-muted: var(--calcite-color-text-1); }
+/* The chart and the table have no height of their own and share the resting card surface. */
+:where(#app-page-root arcgis-chart) {
+  /* The chart fills its height only as a flex box, which is also its own default. */
+  display: flex;
+  min-inline-size: 0;
+  block-size: 260px;
+  border: var(--app-edge-width, 1px) solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  box-shadow: var(--app-rest-shadow, none);
+  overflow: hidden;
+}
+:where([data-app-display] arcgis-chart) { block-size: 100%; min-block-size: 180px; }
+:where(#app-page-root arcgis-feature-table) {
+  display: block;
+  min-inline-size: 0;
+  block-size: 320px;
+  border: var(--app-edge-width, 1px) solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  box-shadow: var(--app-rest-shadow, none);
+  overflow: hidden;
+}
+:where(#app-page-root :is(.app-panel, .app-card) :is(arcgis-chart, arcgis-feature-table)) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+:where(#app-page-root :is(.app-banner, .app-panel, .app-card) [data-app-card]) { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }

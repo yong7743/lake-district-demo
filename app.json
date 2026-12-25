@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "framework": "react",
+  "runtimeApi": 1,
+  "kind": "app",
+  "generatedAt": "2026-12-25T04:19:24.559Z",
+  "item": {
+    "title": "Lake District, England",
+    "subtitle": "A simple map of the Lake District"
+  },
+  "map": {
+    "type": "webmap",
+    "path": "./map.json"
+  },
+  "maps": {
+    "main": {
+      "type": "webmap",
+      "path": "./map.json"
+    }
+  },
+  "primaryMap": "main",
+  "sdk": {
+    "core": "5.2.4",
+    "mapComponents": "5.2.4",
+    "chartsComponents": "5.2.4",
+    "calcite": "5.2.1",
+    "delivery": "cdn"
+  },
+  "defaultLocale": "en-US",
+  "routing": "hash",
+  "app": {
+    "widgets": []
+  },
+  "nova": {
+    "basename": "e2900471-10d1-4470-b17b-097ee9f00fba",
+    "presentationMode": "app",
+    "colorMode": "light",
+    "runtime": {
+      "build": "f03770d18d1473faaa109371e9b4d22007d1caf294ca71ac8ca565b23dab9b3b",
+      "revision": 112,
+      "sdkVersion": "5.2.4",
+      "files": {
+        "index.html": "53ea54db94d89f3151dc17eb18fad33195080bf4a4c8f78242df61211fcb4112",
+        "runtime/runtime.js": "e09836875a3370d10db338328337ca6f48de276c75023d4a92c190c059cd3884",
+        "runtime/shared.js": "06677a8ba1b9579c84f119435a591d6033928a34e1868bacdd058e58269f69f5",
+        "runtime/theme.js": "b8bf59fb53ff7f60cdd40938d5965820314ad5c04769072ea6cd0bf92aa91517",
+        "runtime/shell.css": "8533b868fe09bf2587324009de1be1b9ec6775202f4398dddd635b21b0d6150b",
+        "runtime/locale.js": "46349672319be1ac5d5dad8acc10db2b7f4798319ecdf314332aec6fa00bd3f2",
+        "runtime/auth.js": "a22b646d4e371fe515d68dc042612ea0ee96bc87b1e48b6dae69cd89d0c3ffbd"
+      }
+    },
+    "sources": {},
+    "dist": {
+      "dist/app.js": "6faf2556e4cd467538752c2586fb17e2222fa052279d449a74f24bc7671422ce",
+      "dist/app.css": "6387e4a7e5eada7eb7f85f89cbe5a484d8a2cc75bfb03a2d538730ff9a9b426e"
+    },
+    "ownedGraphicsLayerIds": [],
+    "origin": {
+      "portalUrl": "https://esridevbeijing.maps.arcgis.com",
+      "mapId": "output-74300cb4-a68c-49df-b360-547fe10048e0",
+      "mapName": "New Conversation",
+      "viewMode": "2d",
+      "capturedAt": "2026-12-25T04:19:24.559Z"
+    },
+    "sourceSelection": {
+      "mode": "all"
+    },
+    "unsupportedLayers": [],
+    "degradedFeatures": []
+  }
+}
